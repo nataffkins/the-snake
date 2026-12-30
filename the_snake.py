@@ -107,7 +107,6 @@ class Apple(GameObject):
     # Добавление проверки, что клетка не занята.
     def randomize_position(self, occupied_cells=()):
         """Ставлю яблоко на случайную свободную клетку поля."""
-        # Поиск свободной клетки.
         while True:
             self.position = (
                 randint(0, GRID_WIDTH - 1) * GRID_SIZE,
@@ -132,9 +131,9 @@ class Snake(GameObject):
         super().__init__(body_color=body_color)
         self.reset()
 
+    # Голова это первый элемент списка сегментов.
     def get_head_position(self):
         """Возвращение координат головы змейки."""
-        # Голова это первый элемент списка сегментов.
         return self.positions[0]
 
     def move(self):
@@ -165,16 +164,16 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
 
+    # Меняю курс один раз после нажатия клавиши.
     def update_direction(self):
         """Применение направления, которое выбрал Игрок."""
-        # Меняю курс один раз после нажатия клавиши.
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
 
+    # Хвост стирается до головы.
     def draw(self):
         """Рисуется голова змейки и стирается покинутая клетка."""
-        # Хвост стирается до головы.
         if self.last:
             self.draw_cell(self.last, BOARD_BACKGROUND_COLOR, None)
         self.draw_cell(self.get_head_position(), self.body_color)
@@ -200,7 +199,6 @@ def handle_keys(snake):
 
 def main():
     """Запуск основного игрового цикла."""
-    # Инициализация Pygame.
     pg.init()
 
     snake = Snake()
